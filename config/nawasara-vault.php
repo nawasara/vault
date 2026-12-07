@@ -302,6 +302,26 @@ return [
             'multi_instance' => false,
         ],
 
+        // Push notification aplikasi Kisara (ASN), project Firebase sendiri
+        // `kisara-asn-ponorogo` (T-42), terpisah dari `fcm` milik Ponorogo Hub.
+        // Isinya sama: berkas service account utuh dari project Kisara.
+        // Jangan menempel kunci project Hub di sini: token aplikasi Kisara akan
+        // ditolak SENDER_ID_MISMATCH dan terhapus sebagai token mati.
+        'fcm-kisara' => [
+            'label' => 'Firebase Cloud Messaging (Kisara)',
+            'icon' => 'lucide-bell-ring',
+            'test' => \Nawasara\AsnPortal\Services\KisaraApp\KisaraFcmChannel::class.'@testConnection',
+            'fields' => [
+                'service_account_json' => [
+                    'label' => 'Service Account (JSON)',
+                    'type' => 'textarea',
+                    'rows' => 10,
+                    'placeholder' => "{\n  \"type\": \"service_account\",\n  \"project_id\": \"kisara-asn-ponorogo\",\n  \"private_key\": \"(kunci privat dari berkas JSON)\",\n  \"client_email\": \"...@kisara-asn-ponorogo.iam.gserviceaccount.com\"\n}",
+                ],
+            ],
+            'multi_instance' => false,
+        ],
+
         'smtp' => [
             'label' => 'SMTP Email',
             'icon' => 'lucide-mail',
