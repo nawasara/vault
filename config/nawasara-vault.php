@@ -322,6 +322,22 @@ return [
             'multi_instance' => false,
         ],
 
+        // Esign Client Service BSrE (TTE): verifikasi PDF bertanda tangan dan
+        // status akun TTE, dipakai Cek TTE di aplikasi Kisara dan Nawasara
+        // (nawasara/asn-portal, FR-36..FR-38). Layanan ini ada di jaringan
+        // internal Pemkab (http), Basic Auth. Isi URL tanpa /api/v2.
+        'esign' => [
+            'label' => 'Esign Client BSrE (TTE)',
+            'icon' => 'lucide-file-signature',
+            'test' => \Nawasara\AsnPortal\Services\Tte\EsignClient::class.'@testConnection',
+            'fields' => [
+                'url' => ['label' => 'Base URL', 'type' => 'text', 'placeholder' => 'http://esign-client.internal:8080'],
+                'username' => ['label' => 'Username', 'type' => 'text'],
+                'password' => ['label' => 'Password', 'type' => 'password'],
+            ],
+            'multi_instance' => false,
+        ],
+
         'smtp' => [
             'label' => 'SMTP Email',
             'icon' => 'lucide-mail',
